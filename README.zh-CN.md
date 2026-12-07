@@ -160,7 +160,7 @@ pnpm build    # 构建 src-tauri/target/release/bundle/macos/Devot.app
 
 ### 应用数据文件夹
 
-在 Mac 上，Devot 把所有数据保存在 `~/Library/Application Support/io.github.jma49.devot`：笔记数据库（`devot.sqlite`）、每日备份（`backups/`）、日志（`logs/`）、崩溃报告（`crash-reports/`）以及本地设置。
+在 Mac 上，Devot 把所有数据保存在 `~/Library/Application Support/io.github.jma49.devot`：笔记数据库（`devot.sqlite`）、每日备份（`backups/`）、日志（`logs/`）以及本地设置。
 开发构建使用单独的文件夹（[`docs/development.md`](docs/development.md)）。
 
 ### 按你的方式使用 AI
@@ -314,7 +314,7 @@ devot export doc.md -o doc.pdf                   # 把独立的 Markdown 文件�
 - **没有 Devot 账号，也没有托管的同步中继：** 同步通过你自己的 iCloud，或你在 Cloudflare Workers 免费版或 Node 上部署的中继进行（[docs/sync-relay.md](docs/sync-relay.md)）。Devot 不提供托管的同步服务器。
 - **MCP 仅限本机：** MCP 桥接通过 stdio 在 Mac 应用内部运行，只与这台 Mac 上的 Devot 通信。没有托管的 MCP 服务器，也没有公开端点。
 - **插件只在 Mac 上运行：** iPhone 和 iPad 不执行插件，但可以显示从 Mac 同步过来的、已保存的插件绘图。
-- **崩溃报告需主动开启：** 崩溃报告默认关闭（**设置 > 通用**），只包含错误代码和代码位置，从不包含笔记文本。关闭后会删除尚未发送的报告。全新的源码构建没有 `DEVOT_SENTRY_DSN`，不会启动崩溃报告器，也不会发送任何内容（见 [`docs/development.md`](docs/development.md)）。
+- **无远程崩溃上报或遥测：** Devot 不会向 Devot 的服务器发送任何崩溃报告或遥测数据。结构化日志仅保留在本地，可按需通过 **帮助 > 导出诊断信息** 手动导出。
 - **试用与许可证边界：** 签名发布版包含完整的 30 天试用。试用结束后，阅读、关键词搜索、复制和导出永久可用；编辑、同步、语义搜索和 AI 需要一次性许可证（同时最多三台设备，适用于所有版本）。自己构建的版本不检查许可证，但没有签名安装包和自动更新。
 
 ## 开发
